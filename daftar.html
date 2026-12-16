@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Akun Baru</title>
+</head>
+<body>
+  <h1>Daftar Akun Baru</h1>
+  <form action="" method="post" class="formulir-container">
+    <div class="formulir-daftar">
+      <label for="nama">Nama lengkap</label>
+      <input 
+        id="nama" 
+        name="nama" 
+        type="text" 
+        required/>
+    </div>
+    <div class="formulir-daftar">
+      <label for="tanggal-lahir">Tanggal lahir</label>
+      <input 
+        id="tanggal-lahir" 
+        name="tanggal lahir" 
+        type="date" 
+        required/>
+    </div>
+    <div class="formulir-daftar">
+      <label for="NIK">NIK</label>
+      <input 
+        id="NIK" 
+        name="NIK" 
+        type="text"
+        inputmode="numeric"
+        pattern="/d*"
+        required/>
+    </div>
+    <div class="formulir-daftar">
+      <label for="pembayaran">Pembayaran</label>
+      <select 
+        id="pembayaran" 
+        name="tipe-pembayaran"> 
+      <option value="">Pilih salah satu jenis pembayaran</option>
+      <option value="BPJS">BPJS</option>
+      <option value="Umum">Umum</option>
+      <optgroup label="Asuransi Swasta">
+       <option value="Yakes Pertamina">Yakes Pertamina</option>
+       <option value="PLN">PLN</option>
+       <option value="Inhealth">Inhealth</option>
+       <option value="BRI Life Managecare">BRI Life Managecare</option>
+       <option value="AdMedika">AdMedika</option>
+       <option value="Asuransi Lain">Asuransi Lain</option>
+       required/>
+      </select>
+    </div>
+    <div class="formulir-daftar">
+    <label for="nomor-asuransi">Nomor Asuransi</label>
+      <input 
+        id="nomor-asuransi" 
+        name="nomor-asuransi"
+        step="1"
+        required/>
+    </div>
+    <div class="formulir-daftar">
+    <label for="nomor-telepon">Nomor Telepon<br />
+    <small>Format: 085234234000</small>
+    </label>
+    <input  
+      id="nomor-telepon" 
+      name="nomor-telepon"
+      type="tel"
+      size="14"
+      minlength="9"
+      maxlength="12"
+      format="[0-9]{12}"
+      required/>
+    </div>
+    <div class="formulir-daftar">
+    <label for="pass">Password (minimal 8 huruf dan 1 angka)</label>
+    <input
+      type="password"
+      id="pass"
+      name="password"
+      minlength="9"
+      pattern="(?=.*\d)(?=.*[a-z]).{8,}"
+      title="Masukkan password yang terdiri dari 8 huruf dan 1 angka"
+      required/>
+    </div>
+    <div class="formulir-daftar">
+    <label for="KonfirmasiPassword">Konfirmasi Password</label>
+    <input
+      type="password"
+      id="KonfirmasiPassword"
+      name="KonfirmasiPassword"
+      minlength="9"
+      pattern="(?=.*\d)(?=.*[a-z]).{8,}"
+      title="Masukkan password yang terdiri dari 8 huruf dan 1 angka"
+      required/>
+      <span id="passwordError" class="error"></span>
+    </div>
+    <div class="formulir-daftar">
+    <label for="consent">Data yang anda berikan (Nama lengkap, tanggal lahir, NIK, No asuransi, No HP) akan digunakan sebagai data registrasi. Data tersebut hanya dapat dilihat oleh staf klinik kami atau pihak yang berwenang sesuai peraturan perundangan yang berlaku. Centang kotak ini apabila anda setuju dengan hal tersebut</label>
+    <input
+      type="checkbox"
+      id="consent"
+      name="consent"
+      required/>
+    </div>
+    <div class="formulir-daftar">
+      <input type="submit" value="Daftar" />
+    </div>
+  </form>
+</body>
+</html>
