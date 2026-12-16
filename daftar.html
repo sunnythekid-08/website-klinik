@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta name="viewport" content=width=device-width">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
   <title>Daftar Akun Baru</title>
 </head>
@@ -31,14 +31,16 @@
         name="NIK" 
         type="text"
         inputmode="numeric"
-        pattern="\d+"
+        pattern="\d{16}"
+        title="Masukkan 16-digit angka Nomor Induk Kependudukan"
         required/>
     </div>
     <div class="formulir-daftar">
       <label for="pembayaran">Pembayaran</label>
-      <select 
+      <select
         id="pembayaran" 
-        name="tipe-pembayaran"> 
+        name="tipe-pembayaran"
+        required/> 
       <option value="">Pilih salah satu jenis pembayaran</option>
       <option value="BPJS">BPJS</option>
       <option value="Umum">Umum</option>
@@ -58,31 +60,30 @@
         id="nomor-asuransi" 
         name="nomor-asuransi"
         type="text"
-        inputmode="numeric">
+        inputmode="numeric"
+        title="Tidak perlu diisi jika anda tidak menggunakan BPJS/asuransi swasta">
     </div>
     <div class="formulir-daftar">
     <label for="nomor-telepon">Nomor Telepon<br />
-    <small>Format: 085234234000</small>
+    <small>Format: 081123456789</small>
     </label>
     <input  
       id="nomor-telepon" 
       name="nomor-telepon"
       type="tel"
       size="14"
-      minlength="9"
-      maxlength="12"
-      format="[0-9]{12}"
+      pattern="08\d{8,11}"
       required/>
     </div>
     <div class="formulir-daftar">
-    <label for="pass">Password (minimal 8 huruf dan 1 angka)</label>
+    <label for="pass">Password (minimal 8 karakter disertai 1 angka)</label>
     <input
       type="password"
       id="pass"
       name="password"
-      minlength="9"
-      pattern="(?=.*\d)(?=.*[a-z]).{8,}"
-      title="Masukkan password yang terdiri dari 8 huruf dan 1 angka"
+      minlength="8"
+      pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$"
+      title="Masukkan password yang terdiri dari minimal 8 karakter disertai 1 angka"
       required/>
     </div>
     <div class="formulir-daftar">
@@ -91,9 +92,9 @@
       type="password"
       id="KonfirmasiPassword"
       name="KonfirmasiPassword"
-      minlength="9"
-      pattern="(?=.*\d)(?=.*[a-z]).{8,}"
-      title="Masukkan password yang terdiri dari 8 huruf dan 1 angka"
+      minlength="8"
+      pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$"
+      title="Masukkan password yang terdiri dari  minimal 8 karakter disertai 1 angka"
       required/>
       <span id="passwordError" class="error"></span>
     </div>
