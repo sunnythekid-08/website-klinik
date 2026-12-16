@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <meta name="viewport" content=width=device-width">
   <meta charset="UTF-8">
   <title>Daftar Akun Baru</title>
 </head>
@@ -19,7 +20,7 @@
       <label for="tanggal-lahir">Tanggal lahir</label>
       <input 
         id="tanggal-lahir" 
-        name="tanggal lahir" 
+        name="tanggal-lahir" 
         type="date" 
         required/>
     </div>
@@ -30,7 +31,7 @@
         name="NIK" 
         type="text"
         inputmode="numeric"
-        pattern="/d*"
+        pattern="\d+"
         required/>
     </div>
     <div class="formulir-daftar">
@@ -48,7 +49,7 @@
        <option value="BRI Life Managecare">BRI Life Managecare</option>
        <option value="AdMedika">AdMedika</option>
        <option value="Asuransi Lain">Asuransi Lain</option>
-       required/>
+       </optgroup>
       </select>
     </div>
     <div class="formulir-daftar">
@@ -56,8 +57,8 @@
       <input 
         id="nomor-asuransi" 
         name="nomor-asuransi"
-        step="1"
-        required/>
+        type="text"
+        inputmode="numeric">
     </div>
     <div class="formulir-daftar">
     <label for="nomor-telepon">Nomor Telepon<br />
