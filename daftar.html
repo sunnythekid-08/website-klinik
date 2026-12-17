@@ -10,16 +10,17 @@
      text-align: center;
    }
    .formulir-daftar {
-     margin-bottom: 2em;
-     height: 3em;
-     text-align: center;
+     margin-bottom: 5em;
+     height: auto;
+     max-width: 1000px;
+     margin: 0 auto;
    }
    label {
      display: block;
-     text-align: center;
+     text-align: justify;
    }
    input {
-     text-align: center;
+     text-align: justify;
    }
   </style>
 </head>
@@ -99,27 +100,27 @@
     </div>
     <div class="formulir-daftar">
     <label for="pass">Password<br />
-    <small>Minimal 8 huruf disertai minimal 1 angka</small>
+    <small>Minimal 8 karakter disertai minimal 1 angka</small>
     </label>
     <input
       type="password"
       id="pass"
       name="password"
       minlength="8"
-      pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}"
-      title="Masukkan password yang terdiri dari minimal 8 huruf disertai minimal 1 angka"
+      pattern="(?=.*[A-Za-z])(?=.*\d){8,}"
+      title="Masukkan password yang terdiri dari minimal 8 karakter disertai minimal 1 angka"
       required/>
     </div>
     <div class="formulir-daftar">
     <label for="KonfirmasiPassword">Konfirmasi Password<br />
-    <small>Minimal 8 huruf disertai minimal 1 angka</small>
+    <small>Minimal 8 karakter disertai minimal 1 angka</small>
     </label>
     <input
       type="password"
       id="KonfirmasiPassword"
       name="KonfirmasiPassword"
       minlength="8"
-      title="Masukkan password yang terdiri dari  minimal 8 huruf disertai minimal 1 angka"
+      title="Masukkan password yang terdiri dari minimal 8 karakter disertai minimal 1 angka"
       required/>
       <span id="passwordError" class="error"></span>
     </div>
