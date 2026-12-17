@@ -9,8 +9,11 @@
      color: darkgreen;
    }
    .formulir-daftar {
-     margin-bottom: 1em
-     height: 2em
+     margin-bottom: 2em;
+     height: 3em;
+   }
+   label {
+     display: block;
    }
   </style>
 </head>
@@ -34,8 +37,9 @@
         required/>
     </div>
     <div class="formulir-daftar">
-      <label for="NIK">NIK</label>
+      <label for="NIK">NIK<br />
       <small>Masukkan 16-digit angka Nomor Induk Kependudukan</small>
+      </label>
       <input 
         id="NIK" 
         name="NIK" 
@@ -65,8 +69,9 @@
       </select>
     </div>
     <div class="formulir-daftar">
-    <label for="nomor-asuransi">Nomor Asuransi</label>
+    <label for="nomor-asuransi">Nomor Asuransi<br />
     <small>Tidak perlu diisi jika memilih Umum</small>
+    </label>
       <input 
         id="nomor-asuransi" 
         name="nomor-asuransi"
@@ -87,8 +92,9 @@
       required/>
     </div>
     <div class="formulir-daftar">
-    <label for="pass">Password</label>
+    <label for="pass">Password<br />
     <small>Minimal 8 huruf disertai minimal 1 angka</small>
+    </label>
     <input
       type="password"
       id="pass"
@@ -99,8 +105,9 @@
       required/>
     </div>
     <div class="formulir-daftar">
-    <label for="KonfirmasiPassword">Konfirmasi Password</label>
+    <label for="KonfirmasiPassword">Konfirmasi Password<br />
     <small>Minimal 8 huruf disertai minimal 1 angka</small>
+    </label>
     <input
       type="password"
       id="KonfirmasiPassword"
@@ -111,7 +118,9 @@
       <span id="passwordError" class="error"></span>
     </div>
     <div class="formulir-daftar">
-    <label for="consent">Data yang anda berikan (Nama lengkap, tanggal lahir, NIK, No asuransi, No HP) akan digunakan sebagai data registrasi. Data tersebut hanya dapat dilihat oleh staf klinik kami atau pihak yang berwenang sesuai peraturan perundangan yang berlaku. Centang kotak ini apabila anda setuju dengan hal tersebut</label>
+    <label for="consent">Data yang anda berikan (Nama lengkap, tanggal lahir, NIK, No asuransi, No HP) akan digunakan sebagai data registrasi. <br />
+Data tersebut hanya dapat dilihat oleh staf klinik kami atau pihak yang berwenang sesuai peraturan perundangan yang berlaku. <br />
+Centang kotak ini apabila anda setuju dengan hal tersebut</label>
     <input
       type="checkbox"
       id="consent"
