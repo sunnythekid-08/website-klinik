@@ -69,7 +69,7 @@
         id="pembayaran" 
         name="tipe-pembayaran"
         required> 
-      <option value="">Pilih salah satu jenis pembayaran</option>
+      <option value="" disabled selected>Pilih salah satu jenis pembayaran</option>
       <option value="BPJS">BPJS</option>
       <option value="Umum">Umum</option>
       <optgroup label="Asuransi Swasta">
@@ -91,7 +91,8 @@
         name="nomor-asuransi"
         type="text"
         inputmode="numeric"
-        title="Tidak perlu diisi jika memilih Umum">
+        title="Tidak perlu diisi jika memilih Umum"
+        disabled/>
     </div>
     <div class="formulir-daftar">
     <label for="nomor-telepon">Nomor Telepon<br />
@@ -145,5 +146,17 @@ Centang kotak ini apabila anda setuju dengan hal tersebut</label>
       <input type="submit" value="Daftar" />
     </div>
   </form>
+  <script>
+  const pembayaran = document.getElementById("pembayaran")
+  const nomor-asuransi = document.getElementById("nomor-asuransi")
+
+  tipe-pembayaran.addEventListener("change", function () {
+    if (pembayaran.value === "Umum") {
+      nomor-asuransi.disabled = false;
+    } else {
+      nomor-asuransi.disabled = true;
+    }
+    });
+   </script>
 </body>
 </html>
