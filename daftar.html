@@ -84,7 +84,7 @@
     </div>
     <div class="formulir-daftar">
     <label for="nomor-asuransi">Nomor Asuransi<br />
-    <small>Tidak perlu diisi jika memilih Umum</small>
+    <small>Pilih tipe pembayaran dahulu, tidak perlu diisi jika memilih Umum</small>
     </label>
       <input 
         id="nomor-asuransi" 
@@ -147,14 +147,14 @@ Centang kotak ini apabila anda setuju dengan hal tersebut</label>
     </div>
   </form>
   <script>
-  const pembayaran = document.getElementById("pembayaran")
-  const nomor-asuransi = document.getElementById("nomor-asuransi")
+  const pembayaran = document.getElementById("pembayaran");
+  const nomorasuransi = document.getElementById("nomor-asuransi");
 
-  tipe-pembayaran.addEventListener("change", function () {
+  pembayaran.addEventListener("change", function () {
     if (pembayaran.value === "Umum") {
-      nomor-asuransi.disabled = false;
+      nomorasuransi.disabled = true;
     } else {
-      nomor-asuransi.disabled = true;
+      nomorasuransi.disabled = false;
     }
     });
    </script>
