@@ -92,7 +92,8 @@
         type="text"
         inputmode="numeric"
         title="Tidak perlu diisi jika memilih Umum"
-        disabled/>
+        disabled
+        required/>
     </div>
     <div class="formulir-daftar">
     <label for="nomor-telepon">Nomor Telepon<br />
@@ -130,7 +131,7 @@
       minlength="8"
       title="Masukkan password yang terdiri dari minimal 8 karakter disertai minimal 1 angka"
       required/>
-      <span id="passwordError" class="error"></span>
+      <span id="passwordError" class="error" role="alert"></span>
     </div>
     <div class="formulir-daftar">
     <label for="consent">Data yang anda berikan (Nama lengkap, tanggal lahir, NIK, No asuransi, No HP) akan digunakan sebagai data registrasi. <br />
@@ -157,6 +158,20 @@ Centang kotak ini apabila anda setuju dengan hal tersebut</label>
       nomorasuransi.disabled = false;
     }
     });
+    
+   const formulircontainer = document.querySelector(".formulir-container");
+   const pass = document.getElementById("pass");
+   const konfirmasipassword = document.getElementById("KonfirmasiPassword");
+   const passwordError = document.getElementById("passwordError");
+
+   formulircontainer.addEventListener("submit", function (event) {
+     if (pass.value !== konfirmasipassword.value) {
+       event.preventDefault();
+       passwordError.textContent = "Isi password harus sama";
+     } else {
+       passwordError.textContent = "";
+     }
+   });
    </script>
 </body>
 </html>
