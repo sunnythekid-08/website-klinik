@@ -15,7 +15,7 @@
    }
    .formulir-daftar {
      height: auto;
-     margin: 0 auto 1em;
+     margin: 0 auto;
      padding: 0 0 1em;
    }
    label {
@@ -24,6 +24,10 @@
    }
    input {
      text-align: left;
+   }
+   input[type="submit"] {
+     display: block;
+     margin: 0 auto;
    }
   </style>
 </head>
@@ -110,7 +114,7 @@
       id="pass"
       name="password"
       minlength="8"
-      pattern="(?=.*[A-Za-z])(?=.*\d){8,}"
+      pattern="(?=.*[A-Za-z])(?=.*\d).{8,}"
       title="Masukkan password yang terdiri dari minimal 8 karakter disertai minimal 1 angka"
       required/>
     </div>
