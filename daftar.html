@@ -3,36 +3,53 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
-  <title>Daftar Akun Baru</title>
+  <title>Registrasi Akun Baru</title>
   <style>
-   h1 {
-     color: darkgreen;
-     text-align: center;
-   }
-   .formulir-container {
-     max-width: 30em;
-     margin: 0 auto;
-   }
-   .formulir-daftar {
-     height: auto;
-     margin: 0 auto;
-     padding: 0 0 1em;
+  body {
+    background-color: #f6f8f9;
+  }
+  h1 {
+    color: #457331;
+    text-align: center;
+    font: normal bold 2em/1.5 "Myriad Pro", helvetica, sans-serif;
+  }
+  .formulir-container {
+    max-width: 50em;
+    margin: 0 auto;
+  }
+  .formulir-daftar {
+    height: auto;
+    padding: 0 0 1em;
+    font: normal bold 1em/1.5 "Roboto", helvetica, sans-serif;
    }
    label {
      display: block;
      text-align: left;
    }
-   input {
+   input, select {
      text-align: left;
+     border: 3px solid #070706;
+     font: inherit;
+   }
+   small {
+     font: normal 0.8em/1.5 "Roboto", helvetica, sans-serif;
+     color: #585757;
    }
    input[type="submit"] {
      display: block;
      margin: 0 auto;
+     padding: 10px 30px;
+     font: normal bold 1.5em/1.5 "Roboto", helvetica, sans-serif;
+   }
+  .error {
+     color: #a00c0c;
+     font: normal bold 1em/1.5 "Roboto", helvetica, sans-serif;
+     display: block;
    }
   </style>
 </head>
 <body>
-  <h1>Daftar Akun Baru</h1>
+  <h1>Registrasi Akun Baru</h1>
   <form action="" method="post" class="formulir-container">
     <div class="formulir-daftar">
       <label for="nama">Nama lengkap</label>
@@ -151,27 +168,36 @@ Centang kotak ini apabila anda setuju dengan hal tersebut</label>
   const pembayaran = document.getElementById("pembayaran");
   const nomorasuransi = document.getElementById("nomor-asuransi");
 
-  pembayaran.addEventListener("change", function () {
-    if (pembayaran.value === "Umum") {
-      nomorasuransi.disabled = true;
-    } else {
-      nomorasuransi.disabled = false;
-    }
+    pembayaran.addEventListener("change", function () {
+      if (pembayaran.value === "Umum") {
+        nomorasuransi.disabled = true;
+      } else {
+        nomorasuransi.disabled = false;
+      }
     });
     
-   const formulircontainer = document.querySelector(".formulir-container");
-   const pass = document.getElementById("pass");
-   const konfirmasipassword = document.getElementById("KonfirmasiPassword");
-   const passwordError = document.getElementById("passwordError");
+  const formulircontainer = document.querySelector(".formulir-container");
+  const pass = document.getElementById("pass");
+  const konfirmasipassword = document.getElementById("KonfirmasiPassword");
+  const passwordError = document.getElementById("passwordError");
+  function periksapassword() {
+    if (pass.value !== konfirmasipassword.value) {
+      passwordError.textContent = "Isi password harus sama";
+      return true;
+    } else {
+      passwordError.textContent = "";
+      return false;
+    }
+  }
 
-   formulircontainer.addEventListener("submit", function (event) {
-     if (pass.value !== konfirmasipassword.value) {
-       event.preventDefault();
-       passwordError.textContent = "Isi password harus sama";
-     } else {
-       passwordError.textContent = "";
-     }
-   });
+  formulircontainer.addEventListener("submit", function (event) {
+    if (periksapassword()) {
+      event.preventDefault();
+      konfirmasipassword.focus();
+    }
+  });
+
+  konfirmasipassword.addEventListener("change",periksapassword);
    </script>
 </body>
 </html>
